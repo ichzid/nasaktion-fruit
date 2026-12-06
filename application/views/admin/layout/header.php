@@ -70,9 +70,11 @@
                 <a href="<?= site_url('admin/pos') ?>" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 <?= $this->uri->segment(2)=='pos'?'active':'' ?>">
                     <span class="iconify text-lg" data-icon="lucide:shopping-basket"></span> Kasir
                 </a>
+                <?php if($role === 'admin'): ?>
                 <a href="<?= site_url('admin/transactions') ?>" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-gray-700 <?= $this->uri->segment(2)=='transactions'?'active':'' ?>">
                     <span class="iconify text-lg" data-icon="lucide:receipt-text"></span> Transaksi
                 </a>
+                <?php endif; ?>
                 <?php endif; ?>
 
                 <?php if($this->session->userdata('admin_role') === 'admin'): ?>

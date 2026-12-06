@@ -5,6 +5,10 @@ class Transactions extends AdminBaseController {
 
     public function __construct() {
         parent::__construct();
+        if ($this->is_kasir()) {
+            $this->session->set_flashdata('error', 'Akses ditolak. Kasir hanya melayani transaksi offline melalui menu Kasir.');
+            redirect('admin/pos');
+        }
         $this->load->model('Transaction_model');
         $this->load->model('Product_model');
     }
